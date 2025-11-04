@@ -11,12 +11,22 @@ export async function getCityData(city) {
   }
 }
 export function makeCity(data) {
+  const roundedTemp = Math.round(data.currentConditions.temp);
+  const roundedWind = Math.round(data.currentConditions.windspeed);
+  const roundedHumidity = Math.round(data.currentConditions.humidity);
+  const [cityPart] = data.resolvedAddress.split(",");
+  const formattedName = cityPart
+    .trim()
+    .toLowerCase()
+    .split(/\s+/)
+    .map((w) => w[0].toUpperCase() + w.slice(1))
+    .join(" ");
   const city = new City(
-    data.resolvedAddress,
+    formattedName,
     data.currentConditions.conditions,
-    data.currentConditions.temp,
-    data.currentConditions.windspeed,
-    data.currentConditions.humidity,
+    roundedTemp,
+    roundedWind,
+    roundedHumidity,
     data.currentConditions.icon,
   );
   return city;

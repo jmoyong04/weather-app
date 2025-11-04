@@ -3,12 +3,38 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="stylesheet" href="styles.css" />
     <title>Weather App</title>
   </head>
   <body>
-    <form>
-      <label>City<input type="text" id="city-name" /></label>
-    </form>
-    <button type="submit">Submit</button>
+    <div class="weather-display">
+      <div class="header">
+        <h1>Weather App</h1>
+        <input type="text" placeholder="Enter a city here" id="city-input" />
+        <button>Search</button>
+      </div>
+      <h2 class="city-name"></h2>
+      <div class="icon"><img id="icon" /></div>
+      <h2 class="temp"></h2>
+      <div class="conditions"></div>
+      <div class="wind-humidity">
+        <div class="wind">
+          Wind
+          <span
+            ><img src="icons/windspeed.svg" alt="" /><span
+              class="wind-speed"
+            ></span
+          ></span>
+        </div>
+        <div class="humidity">
+          Humidity
+          <span
+            ><img src="icons/humidity.svg" alt="" /><span
+              class="humidity-percent"
+            ></span
+          ></span>
+        </div>
+      </div>
+    </div>
   </body>
 </html>
