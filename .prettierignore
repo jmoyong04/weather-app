@@ -1,0 +1,15 @@
+# Ignore artifacts:
+build
+coverage
+*.png
+*.jpg
+*.jpeg
+*.svg
+*.ico
+*.gif
+dist
+node_modules
+eslint.config.mjs
+package.json
+package.lock.json
+webpack.config.js

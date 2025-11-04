@@ -1,0 +1,1 @@
+import { getCityData } from "../data";
