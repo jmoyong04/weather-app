@@ -1,6 +1,10 @@
 import { getCityData, makeCity } from "./data";
-import { City } from "./city";
 
-const data = await getCityData("Minneapolis");
-const cityModel = makeCity(data);
-console.log(cityModel);
+const submit = document.querySelector("button");
+submit.addEventListener("click", async () => {
+  const cityName = document.getElementById("city-name");
+  const data = await getCityData(cityName.value);
+  console.log(data);
+  const newCity = makeCity(data);
+  console.log(newCity);
+});

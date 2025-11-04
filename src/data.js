@@ -12,10 +12,10 @@ export async function getCityData(city) {
 }
 export function makeCity(data) {
   const city = new City(
-    data.address,
+    data.resolvedAddress,
     data.currentConditions.conditions,
     data.currentConditions.temp,
-    data.currentConditions.wind,
+    data.currentConditions.windspeed,
     data.currentConditions.humidity,
     data.currentConditions.icon,
   );
