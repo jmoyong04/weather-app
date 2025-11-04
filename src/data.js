@@ -1,5 +1,5 @@
+import { City } from "./city";
 export async function getCityData(city) {
-  city.toLowerCase();
   try {
     const response = await fetch(
       `https://weather.visualcrossing.com/VisualCrossingWebServices/rest/services/timeline/${city}?key=6ZNMTQVKRF9QBU9VLJQWLMWUN`,
@@ -9,4 +9,15 @@ export async function getCityData(city) {
   } catch {
     console.log("could not resolve request");
   }
+}
+export function makeCity(data) {
+  const city = new City(
+    data.address,
+    data.currentConditions.conditions,
+    data.currentConditions.temp,
+    data.currentConditions.wind,
+    data.currentConditions.humidity,
+    data.currentConditions.icon,
+  );
+  return city;
 }
